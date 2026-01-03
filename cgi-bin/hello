@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+
+const name = process.env.QUERY_STRING
+  ? decodeURIComponent(process.env.QUERY_STRING.replace(/^name=/, ""))
+  : "world";
+
+console.log("Content-Type: text/plain");
+console.log("");
+console.log(`hello, ${name}!`);

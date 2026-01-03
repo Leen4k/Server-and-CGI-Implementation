@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+
+let body = "";
+
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => {
+  body += chunk;
+});
+
+process.stdin.on("end", () => {
+  console.log("Status: 200 OK");
+  console.log("Content-Type: text/plain");
+  console.log("");
+
+  if (body) {
+    console.log("received body:");
+    console.log(body);
+  } else {
+    console.log("no body received");
+  }
+  console.log("");
+  console.log(`method: ${process.env.REQUEST_METHOD}`);
+  console.log(`query: ${process.env.QUERY_STRING}`);
+});

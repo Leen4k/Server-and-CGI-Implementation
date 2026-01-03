@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+
+console.log("Content-Type: text/plain");
+console.log("");
+
+const cgiVars = [
+  "REQUEST_METHOD",
+  "SCRIPT_NAME",
+  "QUERY_STRING",
+  "SERVER_PROTOCOL",
+  "CONTENT_LENGTH",
+  "CONTENT_TYPE",
+  "PATH_INFO",
+  "SERVER_SOFTWARE",
+  "GATEWAY_INTERFACE",
+];
+
+for (const varName of cgiVars) {
+  const value = process.env[varName] || "";
+  console.log(`${varName}=${value}`);
+}
